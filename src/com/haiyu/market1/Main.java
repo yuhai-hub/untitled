@@ -1,15 +1,14 @@
 package com.haiyu.market1;
 
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
-    public static User[] users = new User[10];    //建立用户数组
-    public static int userCount = 0;    //用户数量
-    public static User currentLoginUser = null;   //当前用户
-    public static BookItem[] bookItems = new BookItem[10];   //建立二手书数组
-    public static int bookItemCount = 0;   //二手书数量
-    public static BikeItem[] bikeItems = new BikeItem[10];   //建立自行车数组
-    public static int bikeItemCount = 0;   //自行车数量
+    public static List<User> users = new ArrayList<>(); //用户列表
+    public static User currentLoginUser = null; //当前登录用户
+    public static List<BookItem> bookItems = new ArrayList<>(); //二手书列表
+    public static List<BikeItem> bikeItems = new ArrayList<>(); //自行车列表
 
     public static void main(String[] args) {
         String savedUsername = "";    //保存用户名
@@ -37,10 +36,10 @@ public class Main {
                             System.out.println("请输入你的密码:");
                             String password = sc.next();
                             boolean isLoginSuccess = false;    //登录成功标志
-                            for (int i = 0; i < userCount; i++) {
-                                if (users[i].getUsername().equals(username) && users[i].getPassword().equals(password)) {
-                                    System.out.println("登录成功！欢迎您：" + users[i].getUsername());
-                                    currentLoginUser = users[i];  //把当前用户保存起来
+                            for (User user : users) {
+                                if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                                    System.out.println("登录成功！欢迎您：" + user.getUsername());
+                                    currentLoginUser = user;  //把当前用户保存起来
                                     isLoginSuccess = true;    //登录成功
                                     break;
                                 }
@@ -62,8 +61,7 @@ public class Main {
                             if (newUser.getPassword() == null) {
                                 System.out.println("密码长度不能小于8位！请重新注册。");
                             } else {
-                                users[userCount] = newUser;    //把新用户保存到用户数组中
-                                userCount++;    //用户数量加一
+                                users.add(newUser);   //把新用户保存到用户数组中
                                 System.out.println("注册成功！请登录。");
                             }
                             break;
@@ -88,8 +86,7 @@ public class Main {
                                 String description = sc.next();
                                 BookItem bookItem = new BookItem(title, price, description, currentLoginUser.getUsername());    //创建二手书对象
                                 bookItem.setSeller(currentLoginUser.getUsername());    //设置卖家
-                                bookItems[bookItemCount] = bookItem;
-                                bookItemCount++;
+                                bookItems.add(bookItem);    //把二手书保存到二手书数组中
                                 System.out.println("发布成功！请查看个人中心->我的二手书。");
                                 break;
                             case 2:
@@ -101,8 +98,7 @@ public class Main {
                                 String description2 = sc.next();
                                 BikeItem bikeItem = new BikeItem(title2, price2, description2, currentLoginUser.getUsername());    //创建二手自行车对象
                                 bikeItem.setSeller(currentLoginUser.getUsername());    //设置卖家
-                                bikeItems[bikeItemCount] = bikeItem;
-                                bikeItemCount++;
+                                bikeItems.add(bikeItem);    //把二手自行车保存到二手自行车数组中
                                 System.out.println("发布成功！请查看个人中心->我的二手自行车。");
                                 break;
                         }
@@ -121,9 +117,9 @@ public class Main {
                             case 1:
                                 System.out.println("===所有发布的二手书===");
                                 boolean hasBookItems = false;
-                                for (int i = 0; i < bookItemCount; i++) {
+                                for (BookItem bookItem : bookItems) {
                                     hasBookItems = true;
-                                    bookItems[i].showItem();
+                                    bookItem.showItem();
                                 }
                                 if (!hasBookItems) {
                                     System.out.println("目前没有发布任何二手书。");
@@ -132,9 +128,9 @@ public class Main {
                             case 2:
                                 System.out.println("===所有发布的二手自行车===");
                                 boolean hasBikeItems = false;
-                                for (int i = 0; i < bikeItemCount; i++) {
+                                for (BikeItem bikeItem : bikeItems) {
                                     hasBikeItems = true;
-                                    bikeItems[i].showItem();
+                                    bikeItem.showItem();
                                 }
                                 if (!hasBikeItems) {
                                     System.out.println("目前没有发布任何二手自行车。");
@@ -156,11 +152,10 @@ public class Main {
                             case 1:
                                 System.out.println("===我的二手书===");
                                 boolean hasMyBookItems = false;
-                                for (int i = 0; i < bookItemCount; i++) {
-                                    if (bookItems[i].getSeller().equals(currentLoginUser.getUsername())) {
+                                for (BookItem bookItem : bookItems) {
+                                    if (bookItem.getSeller().equals(currentLoginUser.getUsername())) {
                                         hasMyBookItems = true;
-                                        bookItems[i].showItem();
-                                        break;
+                                        bookItem.showItem();
                                     }
                                 }
                                 if (!hasMyBookItems) {
@@ -170,11 +165,10 @@ public class Main {
                             case 2:
                                 System.out.println("===我的二手自行车===");
                                 boolean hasMyBikeItems = false;
-                                for (int i = 0; i < bikeItemCount; i++) {
-                                    if (bikeItems[i].getSeller().equals(currentLoginUser.getUsername())) {
+                                for (BikeItem bikeItem : bikeItems) {
+                                    if (bikeItem.getSeller().equals(currentLoginUser.getUsername())) {
                                         hasMyBikeItems = true;
-                                        bikeItems[i].showItem();
-                                        break;
+                                        bikeItem.showItem();
                                     }
                                 }
                                 if (!hasMyBikeItems) {
